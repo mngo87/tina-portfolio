@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import { assetmodelsGalleries } from '../data/galleries';
+---
+<BaseLayout
+  title="Asset Models"
+  description="3D asset models by Tina Wong — GoCar tourist vehicle, bazooka, and a wooden shack. Wireframes, clay renders, and fully textured models."
+  active="assetmodels"
+>
+  {assetmodelsGalleries.map((gallery) => (
+    <Gallery gallery={gallery} />
+  ))}
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import { charmodelsGalleries } from '../data/galleries';
+---
+<BaseLayout
+  title="Character Models"
+  description="3D character models by Tina Wong — LiBot, Kawaii, Grim, Despair, Swyvern, and Chantelle. Wireframes, clay renders, textured models, and texture maps."
+  active="charmodels"
+>
+  {charmodelsGalleries.map((gallery) => (
+    <Gallery gallery={gallery} />
+  ))}
+</BaseLayout>
