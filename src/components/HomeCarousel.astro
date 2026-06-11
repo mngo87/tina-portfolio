@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { homeCarousel } from '../data/galleries';
+---
+<div class="home-carousel" role="region" aria-label="Featured artwork">
+  {homeCarousel.map((item, i) => (
+    <div>
+      <Image
+        src={item.src}
+        alt={item.alt}
+        widths={[480, 860, 1280]}
+        sizes="(min-width: 900px) 860px, 100vw"
+        format="webp"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+      />
+    </div>
+  ))}
+</div>

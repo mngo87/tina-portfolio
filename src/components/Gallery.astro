@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import type { Gallery } from '../data/galleries';
+
+interface Props {
+  gallery: Gallery;
+}
+
+const { gallery } = Astro.props;
+---
+<section class="gallery" id={gallery.id}>
+  <h2>{gallery.heading}</h2>
+  <div
+    class="gallery__thumbs"
+    data-gallery
+    data-gallery-id={gallery.id}
+  >
+    {gallery.items.map((item) => (
+      <a
+        class="gallery__thumb"
+        href={item.src.src}
+        data-pswp-width={item.src.width}
+        data-pswp-height={item.src.height}
+        data-caption={item.caption}
+        target="_blank"
+        rel="noopener"
+      >
+        <Image
+          src={item.src}
+          alt={item.alt}
+          width={220}
+          height={220}
+          densities={[1, 2]}
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    ))}
+  </div>
+</section>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((el) => {
+    const id = el.dataset.galleryId;
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: `[data-gallery-id="${id}"]`,
+      children: 'a.gallery__thumb',
+      pswpModule: () => import('photoswipe'),
+      bgOpacity: 0.95,
+    });
+
+    lightbox.on('uiRegister', () => {
+      lightbox.pswp?.ui?.registerElement({
+        name: 'caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        html: '',
+        onInit: (el, pswp) => {
+          el.classList.add('pswp__caption');
+          Object.assign(el.style, {
+            position: 'absolute',
+            left: '0',
+            right: '0',
+            bottom: '10px',
+            color: '#fff',
+            textAlign: 'center',
+            padding: '0 16px',
+            pointerEvents: 'none',
+            textShadow: '0 0 4px #000',
+          });
+          pswp.on('change', () => {
+            const slide = pswp.currSlide?.data
+              .element as HTMLElement | undefined;
+            el.textContent = slide?.dataset.caption ?? '';
+          });
+        },
+      });
+    });
+
+    lightbox.init();
+  });
+</script>

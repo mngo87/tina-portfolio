@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Nav from './Nav.astro';
+
+import iconImg from '../../img/logos/tina-icon-105.png';
+import deviantArtImg from '../../img/logos/deviantart-logo.png';
+import wordpressImg from '../../img/logos/wordpress-logo-32-blue.png';
+import linkedinImg from '../../img/logos/In-2CRev-34px-R.png';
+
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+---
+<header class="site-header">
+  <div class="banner">
+    <div class="banner-title">
+      <a href="/">
+        <Image
+          class="banner-title__icon"
+          src={iconImg}
+          width={105}
+          alt=""
+          loading="eager"
+        />
+      </a>
+      <div>
+        <a href="/">
+          <h1>Tina Wong</h1>
+          <h3>3D Artist &amp; Designer</h3>
+        </a>
+      </div>
+    </div>
+    <div class="banner-meta">
+      <div class="banner-meta__logos">
+        <a
+          target="_blank"
+          rel="noopener"
+          href="http://www.deviantart.com/browse/all/?qh=&section=&global=1&q=emberrabbit"
+        >
+          <Image src={deviantArtImg} height={32} alt="DeviantArt" loading="eager" />
+        </a>
+        <a target="_blank" rel="noopener" href="https://tmeiwong.wordpress.com/">
+          <Image src={wordpressImg} height={32} alt="WordPress blog" loading="eager" />
+        </a>
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://www.linkedin.com/pub/tina-wong/74/315/239/"
+        >
+          <Image src={linkedinImg} height={32} alt="LinkedIn" loading="eager" />
+        </a>
+      </div>
+      <div>
+        <a href="mailto:tmei.wong@gmail.com">tmei.wong@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <Nav active={active} />
+</header>

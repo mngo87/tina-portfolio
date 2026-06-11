@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import { conceptArtGallery } from '../data/galleries';
+---
+<BaseLayout
+  title="Concept Art"
+  description="Concept art and sketches by Tina Wong — character designs, anatomy studies, life drawing, and illustration in graphite, charcoal, pen, marker, and digital."
+  active="conceptart"
+>
+  <Gallery gallery={conceptArtGallery} />
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const videos = [
+  { id: 'UeOqFOsUQLY', title: 'Showreel video 1' },
+  { id: 'fNWKAYUUVXk', title: 'Showreel video 2' },
+  { id: 'oyMljJxntWg', title: 'Showreel video 3' },
+  { id: 'vJ7m11IgF-Y', title: 'Showreel video 4' },
+];
+---
+<BaseLayout
+  title="Showreel"
+  description="Showreel of 3D work by Tina Wong — character animation, modeling, and rendering."
+  active="showreel"
+>
+  <div class="showreel">
+    {videos.map((video) => (
+      <div class="video-frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+          title={video.title}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
